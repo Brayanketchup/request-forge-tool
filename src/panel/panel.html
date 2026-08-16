@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Request Forge</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Developer tool</p>
+        <h1>Request Forge</h1>
+      </div>
+      <span id="connection-badge" class="badge badge-off">Detached</span>
+    </header>
+
+    <main>
+      <div id="global-error" class="global-error" hidden></div>
+      <section class="card connection-card">
+        <div class="connection-copy">
+          <strong id="tab-title">No tab attached</strong>
+          <span id="tab-url">Open the site you want to test.</span>
+        </div>
+        <div class="button-row">
+          <button id="attach-button" class="button button-primary" type="button">Attach current tab</button>
+          <button id="detach-button" class="button button-secondary" type="button" disabled>Detach</button>
+        </div>
+        <p class="safety-note">Manual mode waits for your action. Detaching always releases paused traffic.</p>
+      </section>
+
+      <details class="card settings-card" open>
+        <summary>
+          <span>Interception targets</span>
+          <span id="filter-summary" class="summary-value">No endpoints</span>
+        </summary>
+        <div class="settings-body">
+          <label class="toggle-row">
+            <input id="enabled-input" type="checkbox" checked />
+            <span>Interception enabled</span>
+          </label>
+          <label class="toggle-row">
+            <input id="match-all-input" type="checkbox" />
+            <span>Match all requests (discovery mode)</span>
+          </label>
+          <label class="toggle-row">
+            <input id="fetch-xhr-input" type="checkbox" checked />
+            <span>Only Fetch and XHR</span>
+          </label>
+
+          <label class="field-label" for="endpoints-input">Endpoints, one per line</label>
+          <textarea
+            id="endpoints-input"
+            class="code-input endpoint-input"
+            rows="5"
+            spellcheck="false"
+            placeholder="https://app.example.test/catalog/navigation/&#10;/orders/submit/&#10;https://*.example.com/*/lookup/*"
+          ></textarea>
+          <p class="field-help">
+            Paste the endpoint before <code>?</code>. Relative paths match any host. Use <code>*</code> for advanced wildcard matching.
+          </p>
+
+          <label class="field-label" for="timeout-input">Safety timeout</label>
+          <select id="timeout-input" class="select-input">
+            <option value="0">Manual — wait until I act</option>
+            <option value="30000">30 seconds</option>
+            <option value="60000">60 seconds</option>
+            <option value="120000">120 seconds</option>
+            <option value="300000">5 minutes</option>
+            <option value="600000">10 minutes</option>
+          </select>
+
+          <button id="apply-button" class="button button-primary button-full" type="button">Save and apply</button>
+        </div>
+      </details>
+
+      <section class="traffic-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Live traffic</p>
+            <h2>Requests &amp; responses</h2>
+          </div>
+          <button id="clear-button" class="text-button" type="button">Clear resolved</button>
+        </div>
+        <div id="empty-state" class="empty-state">
+          <strong>No captured traffic</strong>
+          <span>Add an endpoint, attach the tab, then trigger the request.</span>
+        </div>
+        <div id="traffic-groups" class="traffic-groups" aria-live="polite" hidden>
+          <details class="traffic-group" open>
+            <summary class="traffic-group-heading">
+              <span class="traffic-group-title">Requests</span>
+              <span id="request-count" class="count-badge">0</span>
+            </summary>
+            <div id="request-list" class="traffic-list"></div>
+          </details>
+          <details class="traffic-group" open>
+            <summary class="traffic-group-heading">
+              <span class="traffic-group-title">Responses</span>
+              <span id="response-count" class="count-badge">0</span>
+            </summary>
+            <div id="response-list" class="traffic-list"></div>
+          </details>
+        </div>
+      </section>
+
+      <section id="detail-section" class="detail-section" hidden>
+        <div class="section-heading detail-heading">
+          <div>
+            <p id="detail-stage" class="eyebrow">Request</p>
+            <h2 id="detail-title">Inspect traffic</h2>
+          </div>
+          <button id="close-detail-button" class="icon-button" type="button" aria-label="Close details">×</button>
+        </div>
+        <div id="detail-content"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>

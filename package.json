@@ -1,0 +1,16 @@
+{
+  "name": "request-forge-tool",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/prepare-dist.mjs && tsc",
+    "check": "tsc --noEmit && vitest run",
+    "clean": "node scripts/clean.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
